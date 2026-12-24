@@ -1,77 +1,488 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Vivek Hirpara | Software Engineer</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      background: #101114;
-      color: white;
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 50px 10%;
-    }
-    nav {
-      display: flex;
-      justify-content: space-between;
-      color: #aaa;
-    }
-    h1 {
-      font-size: 55px;
-      margin-top: 120px;
-    }
-    p { color: #aaa; line-height: 1.7; }
-    .tag {
-      color: #8ee6b0;
-      margin-top: 25px;
-    }
-    section { margin-top: 100px; }
-    a { color: white; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#091324" />
+  <title>Merry Christmas</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mountains+of+Christmas:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Background Christmas song (primary ASCII filename + original filename fallback) -->
+  <audio id="christmasAudio" preload="auto" loop playsinline>
+    <source src="jingle-belwa.mp3" type="audio/mpeg" />
+    <source
+      src="Jingle%20belwa%20Bhojpuri%20Version%20WhatsApp%20status%20video%20merry%20Christmas%F0%9F%98%84%F0%9F%8E%84%F0%9F%8E%81%E2%9D%84%F0%9F%8E%85%20-%20It's%20Naeem.mp3"
+      type="audio/mpeg"
+    />
+  </audio>
 
-<nav>
-  <b>VIVEK.</b>
-  <span>ABOUT &nbsp; PROJECTS &nbsp; CONTACT</span>
-</nav>
+  <main class="stage" id="stage">
+    <!-- INITIAL SCREEN: ONLY ONE GIFT IN THE MIDDLE, NOTHING ELSE -->
+    <div class="gift-wrapper" id="giftWrapper">
+      <div class="gift-burst-glow" aria-hidden="true"></div>
+      <button
+        id="giftBtn"
+        class="gift-btn"
+        type="button"
+        aria-label="Open Christmas gift"
+      >
+        <svg
+          class="gift-svg"
+          viewBox="0 0 240 240"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="boxBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ef233c" />
+              <stop offset="55%" stop-color="#c9182b" />
+              <stop offset="100%" stop-color="#800f2f" />
+            </linearGradient>
+            <linearGradient id="boxSideShade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.18" />
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.22" />
+            </linearGradient>
+            <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff334b" />
+              <stop offset="60%" stop-color="#d90429" />
+              <stop offset="100%" stop-color="#9b0d22" />
+            </linearGradient>
+            <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3b0" />
+              <stop offset="38%" stop-color="#ffd166" />
+              <stop offset="72%" stop-color="#f4a261" />
+              <stop offset="100%" stop-color="#e09f3e" />
+            </linearGradient>
+            <linearGradient id="goldBowDark" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f4a261" />
+              <stop offset="100%" stop-color="#b5651d" />
+            </linearGradient>
+            <radialGradient id="floorShadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#000000" stop-opacity="0.55" />
+              <stop offset="70%" stop-color="#000000" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+          </defs>
 
-<h1>Building scalable systems
-<br>& meaningful software.</h1>
+          <!-- Ground shadow -->
+          <ellipse cx="120" cy="214" rx="82" ry="14" fill="url(#floorShadow)" />
 
-<p>Hi, I'm Vivek Hirpara.</p>
-<p>Software Engineer | Backend | Distributed Systems</p>
+          <!-- Gift Box Base -->
+          <g class="gift-base">
+            <rect x="44" y="102" width="152" height="106" rx="12" fill="url(#boxBodyGrad)" />
+            <rect x="44" y="102" width="152" height="106" rx="12" fill="url(#boxSideShade)" />
+            <!-- Subtle lip shadow under lid -->
+            <rect x="44" y="102" width="152" height="11" fill="#000000" opacity="0.22" />
+            <!-- Vertical gold ribbon -->
+            <rect x="103" y="102" width="34" height="106" fill="url(#goldRibbon)" />
+            <!-- Horizontal accent ribbon -->
+            <rect x="44" y="146" width="152" height="22" fill="url(#goldRibbon)" opacity="0.96" />
+            <!-- Ribbon intersection glint -->
+            <rect x="103" y="146" width="34" height="22" fill="#fff8d6" opacity="0.4" />
+            <!-- Glossy left highlight -->
+            <rect x="54" y="114" width="10" height="82" rx="5" fill="#ffffff" opacity="0.18" />
+          </g>
 
-<div class="tag">● Open to interesting opportunities</div>
+          <!-- Gift Box Lid + Bow -->
+          <g class="gift-lid">
+            <!-- Back bow tails/loops -->
+            <path
+              d="M118 68 C82 26, 42 42, 62 72 C76 90, 108 78, 118 72 Z"
+              fill="url(#goldBowDark)"
+            />
+            <path
+              d="M122 68 C158 26, 198 42, 178 72 C164 90, 132 78, 122 72 Z"
+              fill="url(#goldBowDark)"
+            />
+            <!-- Front plush bow loops -->
+            <path
+              d="M119 69 C88 30, 48 48, 68 71 C82 86, 110 77, 119 71 Z"
+              fill="url(#goldRibbon)"
+              stroke="#fff3b0"
+              stroke-width="1.5"
+            />
+            <path
+              d="M121 69 C152 30, 192 48, 172 71 C158 86, 130 77, 121 71 Z"
+              fill="url(#goldRibbon)"
+              stroke="#fff3b0"
+              stroke-width="1.5"
+            />
+            <!-- Bow ribbons trailing -->
+            <path d="M111 76 L88 94 L101 92 L117 79 Z" fill="url(#goldRibbon)" />
+            <path d="M129 76 L152 94 L139 92 L123 79 Z" fill="url(#goldRibbon)" />
+            <!-- Bow center knot -->
+            <rect
+              x="108"
+              y="58"
+              width="24"
+              height="20"
+              rx="8"
+              fill="url(#goldRibbon)"
+              stroke="#fff8d6"
+              stroke-width="1.5"
+            />
 
-<section>
-  <h2>About Me</h2>
-  <p>Passionate about backend engineering,
-  distributed systems and emerging technologies.</p>
-</section>
+            <!-- Lid box -->
+            <rect x="34" y="74" width="172" height="34" rx="10" fill="url(#lidGrad)" />
+            <rect x="34" y="74" width="172" height="10" rx="6" fill="#ffffff" opacity="0.16" />
+            <!-- Lid center ribbon -->
+            <rect x="103" y="74" width="34" height="34" fill="url(#goldRibbon)" />
+            <rect x="107" y="76" width="8" height="30" rx="3" fill="#ffffff" opacity="0.32" />
+          </g>
+        </svg>
+      </button>
+    </div>
 
-<section>
-  <h2>Featured Projects</h2>
-  <p>Enterprise Systems · Microservices · AI Engineering</p>
-</section>
+    <!-- CONFETTI & SNOWFALL CANVAS (ACTIVE ON CLICK) -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-<section>
-  <h2>Something special...</h2>
-  <p>Since it's Christmas, I have something important
-  to share with everyone.</p>
+    <!-- POST-CLICK CHRISTMAS CELEBRATION SCENE -->
+    <section
+      class="celebration"
+      id="celebrationLayer"
+      aria-label="Christmas Celebration"
+      aria-hidden="true"
+    >
+      <!-- Top Twinkling String Lights -->
+      <div class="lights-bar" id="lightsBar" aria-hidden="true"></div>
 
-  <button onclick="playSong()">Discover Surprise 🎄</button>
-  <div id="surprise"></div>
-</section>
+      <!-- Flying Santa & Reindeer Sleigh across upper sky -->
+      <div class="sky-sleigh" aria-hidden="true">
+        <svg class="sleigh-svg" viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg">
+          <!-- Reins -->
+          <path d="M132 62 Q205 56 270 52" stroke="#ffd166" stroke-width="2" fill="none" opacity="0.85" />
+          <path d="M132 68 Q195 66 245 64" stroke="#ffd166" stroke-width="1.6" fill="none" opacity="0.7" />
 
-<script>
-function playSong() {
-  document.getElementById("surprise").innerHTML =
-    "<h1>MERRY CHRISTMAS! 🎅</h1>" +
-    "<p>YOU REALLY THOUGHT THIS WAS A PORTFOLIO? 😂</p>";
-}
-</script>
+          <!-- Lead Reindeer (Rudolph) -->
+          <g transform="translate(260, 26)">
+            <!-- Legs -->
+            <path d="M22 44 L14 66 M30 44 L36 66 M48 44 L44 65 M55 44 L66 61" stroke="#8d5524" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Body -->
+            <ellipse cx="38" cy="36" rx="22" ry="12" fill="#a4632f" />
+            <!-- Tail -->
+            <ellipse cx="15" cy="32" rx="5" ry="3.5" fill="#f8edeb" />
+            <!-- Neck & Head -->
+            <path d="M52 33 L62 18 L75 21 L72 30 L57 38 Z" fill="#a4632f" />
+            <!-- Antlers -->
+            <path d="M58 18 L53 4 M55 11 L47 8 M62 17 L66 3 M64 10 L72 7" stroke="#5c3317" stroke-width="2.6" stroke-linecap="round" fill="none" />
+            <!-- Eye -->
+            <circle cx="64" cy="21" r="2" fill="#1a1a1a" />
+            <!-- Red Collar & Bell -->
+            <rect x="49" y="29" width="12" height="4.5" rx="2" fill="#d90429" transform="rotate(-35 55 31)" />
+            <circle cx="57" cy="34" r="3" fill="#ffd166" />
+            <!-- Glowing Red Nose -->
+            <circle cx="77" cy="23" r="5" fill="#ff2a4b" />
+            <circle cx="77" cy="23" r="9" fill="#ff2a4b" opacity="0.35" />
+          </g>
 
+          <!-- Second Reindeer -->
+          <g transform="translate(192, 34) scale(0.92)">
+            <path d="M22 44 L15 64 M30 44 L36 64 M48 44 L44 64 M55 44 L64 60" stroke="#7f4f24" stroke-width="4.5" stroke-linecap="round" />
+            <ellipse cx="38" cy="36" rx="21" ry="11.5" fill="#9c6644" />
+            <ellipse cx="16" cy="32" rx="4.5" ry="3" fill="#f8edeb" />
+            <path d="M52 33 L62 18 L74 21 L71 30 L57 38 Z" fill="#9c6644" />
+            <path d="M58 18 L53 5 M62 17 L66 4" stroke="#4a2810" stroke-width="2.4" stroke-linecap="round" fill="none" />
+            <circle cx="64" cy="21" r="2" fill="#1a1a1a" />
+            <circle cx="74" cy="23" r="3" fill="#2b1b12" />
+          </g>
+
+          <!-- Sleigh + Santa -->
+          <g transform="translate(18, 22)">
+            <!-- Gift sack in back -->
+            <ellipse cx="44" cy="40" rx="20" ry="18" fill="#2a9d8f" />
+            <rect x="34" y="20" width="12" height="12" rx="2" fill="#ffd166" transform="rotate(-12 40 26)" />
+            <rect x="46" y="22" width="11" height="11" rx="2" fill="#e63946" transform="rotate(15 51 27)" />
+
+            <!-- Mini Santa in Sleigh -->
+            <circle cx="84" cy="38" r="14" fill="#d90429" />
+            <circle cx="84" cy="24" r="10.5" fill="#ffd6ba" />
+            <!-- Beard -->
+            <path d="M74 26 Q84 40 94 26 Q90 36 84 37 Q78 36 74 26 Z" fill="#ffffff" />
+            <!-- Santa Hat -->
+            <path d="M73 20 Q84 3 95 20 Z" fill="#d90429" />
+            <rect x="72" y="18" width="24" height="5" rx="2.5" fill="#ffffff" />
+            <circle cx="84" cy="5" r="3.5" fill="#ffffff" />
+            <!-- Waving hand -->
+            <path d="M92 34 L106 24" stroke="#d90429" stroke-width="6" stroke-linecap="round" />
+            <circle cx="107" cy="23" r="3.8" fill="#ffffff" />
+
+            <!-- Sleigh Runner -->
+            <path d="M16 74 L118 74 Q134 74 136 58" stroke="#ffd166" stroke-width="4.5" stroke-linecap="round" fill="none" />
+            <path d="M36 62 L36 74 M94 62 L94 74" stroke="#ffd166" stroke-width="3.5" />
+            <!-- Sleigh Body -->
+            <path d="M14 40 Q24 66 54 66 L108 66 Q124 66 122 44 Q112 52 94 46 L48 46 Q26 46 14 40 Z" fill="#c1121f" stroke="#ffd166" stroke-width="2.5" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Floating Decorative Christmas Items (Candy Canes, Bells, Stocking, Gingerbread) -->
+      <div class="floating-accents" aria-hidden="true">
+        <!-- Left Candy Cane -->
+        <svg class="accent accent-candy-left" viewBox="0 0 80 120" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M28 105 L28 42 C28 16, 62 16, 62 40"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="15"
+            stroke-linecap="round"
+          />
+          <path
+            d="M28 105 L28 42 C28 16, 62 16, 62 40"
+            fill="none"
+            stroke="#e63946"
+            stroke-width="15"
+            stroke-linecap="round"
+            stroke-dasharray="12 12"
+          />
+        </svg>
+
+        <!-- Right Jingle Bells -->
+        <svg class="accent accent-bells-right" viewBox="0 0 110 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- Holly leaves -->
+          <path d="M55 24 Q35 6 26 22 Q40 30 55 24 Z" fill="#2d6a4f" />
+          <path d="M55 24 Q75 6 84 22 Q70 30 55 24 Z" fill="#40916c" />
+          <circle cx="52" cy="24" r="4.5" fill="#e63946" />
+          <circle cx="59" cy="24" r="4.5" fill="#d90429" />
+          <!-- Left Bell -->
+          <g transform="rotate(-18 42 52)">
+            <path d="M26 70 Q28 34 42 34 Q56 34 58 70 Z" fill="#ffd166" stroke="#e09f3e" stroke-width="2" />
+            <ellipse cx="42" cy="70" rx="18" ry="5" fill="#f4a261" />
+            <circle cx="42" cy="76" r="5" fill="#e09f3e" />
+          </g>
+          <!-- Right Bell -->
+          <g transform="rotate(18 68 52)">
+            <path d="M52 70 Q54 34 68 34 Q82 34 84 70 Z" fill="#ffd166" stroke="#e09f3e" stroke-width="2" />
+            <ellipse cx="68" cy="70" rx="18" ry="5" fill="#f4a261" />
+            <circle cx="68" cy="76" r="5" fill="#e09f3e" />
+          </g>
+        </svg>
+
+        <!-- Upper Left Stocking -->
+        <svg class="accent accent-stocking" viewBox="0 0 90 110" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 26 L56 26 L56 64 C56 84, 78 78, 76 94 C74 106, 48 106, 36 96 C26 88, 24 72, 24 58 Z" fill="#d90429" />
+          <path d="M55 76 C68 78, 76 86, 75 94 C73 102, 60 103, 52 98 C57 90, 56 82, 55 76 Z" fill="#2d6a4f" />
+          <rect x="19" y="14" width="42" height="16" rx="7" fill="#ffffff" />
+          <path d="M36 6 L36 14" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
+        </svg>
+
+        <!-- Upper Right Gingerbread Man -->
+        <svg class="accent accent-ginger" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="28" r="18" fill="#c67d3b" />
+          <path d="M20 50 L80 50" stroke="#c67d3b" stroke-width="15" stroke-linecap="round" />
+          <rect x="34" y="42" width="32" height="36" rx="12" fill="#c67d3b" />
+          <path d="M40 72 L34 98 M60 72 L66 98" stroke="#c67d3b" stroke-width="14" stroke-linecap="round" />
+          <!-- Icing -->
+          <circle cx="43" cy="24" r="2.8" fill="#ffffff" />
+          <circle cx="57" cy="24" r="2.8" fill="#ffffff" />
+          <path d="M42 33 Q50 40 58 33" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" fill="none" />
+          <circle cx="50" cy="54" r="3.5" fill="#e63946" />
+          <circle cx="50" cy="66" r="3.5" fill="#2a9d8f" />
+          <!-- Bowtie -->
+          <polygon points="41,42 50,47 41,52" fill="#2d6a4f" />
+          <polygon points="59,42 50,47 59,52" fill="#2d6a4f" />
+        </svg>
+      </div>
+
+      <!-- Centerpiece Message -->
+      <div class="hero-message">
+        <div class="hero-badge">
+          <span class="hero-notes" aria-hidden="true">🎵 🎄 🎅</span>
+          <h1 class="hero-title">Don't forget this song</h1>
+          <div class="hero-sub">Merry Christmas!</div>
+        </div>
+      </div>
+
+      <!-- Snowy Ground Stage with Jolly Santa, Christmas Tree, Snowman & Reindeer -->
+      <div class="snow-stage">
+        <div class="snow-hill snow-hill-back" aria-hidden="true"></div>
+        <div class="snow-hill snow-hill-front" aria-hidden="true"></div>
+
+        <div class="characters-row">
+          <!-- Decorated Christmas Tree -->
+          <div class="char-item char-tree">
+            <svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Trunk -->
+              <rect x="76" y="176" width="28" height="32" rx="4" fill="#6f4518" />
+              <!-- Tree layers -->
+              <polygon points="90,26 40,94 140,94" fill="#1b4332" />
+              <polygon points="90,58 28,136 152,136" fill="#2d6a4f" />
+              <polygon points="90,94 16,184 164,184" fill="#1b4332" />
+              <!-- Tinsel garlands -->
+              <path d="M52 84 Q90 100 128 84" stroke="#ffd166" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <path d="M38 128 Q90 148 142 128" stroke="#ffd166" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <path d="M26 172 Q90 194 154 172" stroke="#ffd166" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <!-- Star Topper -->
+              <polygon
+                class="tree-star"
+                points="90,4 96,18 111,18 99,27 104,41 90,32 76,41 81,27 69,18 84,18"
+                fill="#ffd166"
+              />
+              <!-- Twinkling Ornaments -->
+              <circle class="ornament orn-1" cx="76" cy="72" r="6" fill="#ef233c" />
+              <circle class="ornament orn-2" cx="105" cy="78" r="5.5" fill="#4cc9f0" />
+              <circle class="ornament orn-3" cx="62" cy="116" r="6.5" fill="#ffd166" />
+              <circle class="ornament orn-1" cx="95" cy="110" r="6" fill="#ef233c" />
+              <circle class="ornament orn-2" cx="122" cy="120" r="6" fill="#f72585" />
+              <circle class="ornament orn-3" cx="50" cy="160" r="7" fill="#4cc9f0" />
+              <circle class="ornament orn-1" cx="85" cy="154" r="6.5" fill="#ffd166" />
+              <circle class="ornament orn-2" cx="115" cy="164" r="7" fill="#ef233c" />
+              <circle class="ornament orn-3" cx="136" cy="156" r="6" fill="#ffffff" />
+            </svg>
+          </div>
+
+          <!-- Jolly Dancing Santa Claus -->
+          <div class="char-item char-santa">
+            <svg viewBox="0 0 210 235" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Boots -->
+              <rect x="64" y="196" width="32" height="22" rx="9" fill="#1d1e22" />
+              <rect x="114" y="196" width="32" height="22" rx="9" fill="#1d1e22" />
+              <rect x="66" y="188" width="28" height="10" rx="4" fill="#ffffff" />
+              <rect x="116" y="188" width="28" height="10" rx="4" fill="#ffffff" />
+
+              <!-- Left Arm (Waving) -->
+              <g class="santa-wave-arm">
+                <path d="M56 128 Q26 108 24 78" stroke="#d90429" stroke-width="22" stroke-linecap="round" fill="none" />
+                <circle cx="24" cy="76" r="11" fill="#ffffff" />
+                <circle cx="24" cy="70" r="10" fill="#2d6a4f" />
+              </g>
+
+              <!-- Right Arm (Holding Candy Cane) -->
+              <g class="santa-right-arm">
+                <path d="M154 128 Q182 142 180 162" stroke="#d90429" stroke-width="22" stroke-linecap="round" fill="none" />
+                <circle cx="179" cy="164" r="11" fill="#ffffff" />
+                <circle cx="179" cy="168" r="9.5" fill="#2d6a4f" />
+              </g>
+
+              <!-- Santa Belly / Coat -->
+              <ellipse cx="105" cy="150" rx="56" ry="50" fill="#d90429" />
+              <!-- White vertical coat trim -->
+              <rect x="97" y="114" width="16" height="82" rx="8" fill="#ffffff" />
+              <!-- Coat bottom fur trim -->
+              <rect x="46" y="182" width="118" height="16" rx="8" fill="#ffffff" />
+              <!-- Black Belt & Gold Buckle -->
+              <rect x="49" y="148" width="112" height="16" rx="4" fill="#1d1e22" />
+              <rect x="90" y="144" width="30" height="24" rx="5" fill="#ffd166" />
+              <rect x="97" y="150" width="16" height="12" rx="2" fill="#1d1e22" />
+
+              <!-- Head -->
+              <circle cx="105" cy="82" r="34" fill="#ffd6ba" />
+              <!-- Rosy Cheeks -->
+              <ellipse cx="83" cy="88" rx="7" ry="4.5" fill="#ff758f" opacity="0.7" />
+              <ellipse cx="127" cy="88" rx="7" ry="4.5" fill="#ff758f" opacity="0.7" />
+              <!-- Happy Twinkling Eyes -->
+              <path d="M87 74 Q92 68 97 74" stroke="#1d1e22" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <path d="M113 74 Q118 68 123 74" stroke="#1d1e22" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <!-- Fluffy Beard -->
+              <path
+                d="M68 86 Q66 134 105 140 Q144 134 142 86 Q128 96 105 96 Q82 96 68 86 Z"
+                fill="#ffffff"
+              />
+              <!-- Mustache -->
+              <path d="M105 88 Q88 82 78 94 Q92 98 105 92 Q118 98 132 94 Q122 82 105 88 Z" fill="#f8f9fa" stroke="#e9ecef" stroke-width="1" />
+              <!-- Jolly Smile -->
+              <path d="M97 99 Q105 108 113 99" stroke="#9b111e" stroke-width="3" stroke-linecap="round" fill="none" />
+              <!-- Nose -->
+              <circle cx="105" cy="84" r="6.5" fill="#ff5d73" />
+
+              <!-- Santa Hat -->
+              <g class="santa-hat">
+                <path d="M68 64 Q85 10 132 22 Q144 26 149 46 Q135 42 126 54 L70 64 Z" fill="#d90429" />
+                <rect x="65" y="56" width="80" height="16" rx="8" fill="#ffffff" />
+                <circle class="hat-pom" cx="151" cy="48" r="10" fill="#ffffff" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Happy Snowman -->
+          <div class="char-item char-snowman">
+            <svg viewBox="0 0 160 205" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Stick Arms -->
+              <path d="M40 120 L10 92 M18 100 L12 86" stroke="#6f4518" stroke-width="5" stroke-linecap="round" />
+              <path d="M120 120 L150 96 M142 103 L148 88" stroke="#6f4518" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Snowballs -->
+              <circle cx="80" cy="154" r="42" fill="#f8fbff" stroke="#d8e9ff" stroke-width="2" />
+              <circle cx="80" cy="102" r="32" fill="#ffffff" stroke="#d8e9ff" stroke-width="2" />
+              <circle cx="80" cy="60" r="24" fill="#ffffff" stroke="#d8e9ff" stroke-width="2" />
+
+              <!-- Buttons -->
+              <circle cx="80" cy="98" r="3.8" fill="#1d1e22" />
+              <circle cx="80" cy="112" r="3.8" fill="#1d1e22" />
+              <circle cx="80" cy="146" r="4" fill="#1d1e22" />
+
+              <!-- Cozy Red & Green Scarf -->
+              <rect x="54" y="76" width="52" height="12" rx="6" fill="#d90429" />
+              <rect x="90" y="82" width="13" height="32" rx="5" fill="#d90429" />
+              <rect x="90" y="92" width="13" height="5" fill="#2d6a4f" />
+              <rect x="64" y="76" width="8" height="12" fill="#2d6a4f" />
+              <rect x="82" y="76" width="8" height="12" fill="#2d6a4f" />
+
+              <!-- Face -->
+              <circle cx="71" cy="54" r="3" fill="#1d1e22" />
+              <circle cx="89" cy="54" r="3" fill="#1d1e22" />
+              <circle cx="65" cy="62" r="4" fill="#ff758f" opacity="0.65" />
+              <circle cx="95" cy="62" r="4" fill="#ff758f" opacity="0.65" />
+              <!-- Carrot Nose -->
+              <polygon points="80,58 103,63 80,66" fill="#f77f00" />
+              <!-- Smile -->
+              <path d="M71 68 Q80 74 89 68" stroke="#1d1e22" stroke-width="2.4" stroke-linecap="round" fill="none" />
+
+              <!-- Top Hat -->
+              <rect x="52" y="34" width="56" height="8" rx="4" fill="#1d1e22" />
+              <rect x="62" y="10" width="36" height="26" rx="4" fill="#1d1e22" />
+              <rect x="62" y="29" width="36" height="6" fill="#d90429" />
+              <circle cx="93" cy="31" r="3.5" fill="#2d6a4f" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Floating Controls after Gift Opens -->
+      <div class="audio-controls" id="audioControls">
+        <button
+          id="toggleAudioBtn"
+          class="ctrl-btn ctrl-primary"
+          type="button"
+          aria-label="Pause or play song"
+        >
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span id="audioBtnLabel">Playing Song</span>
+        </button>
+        <button
+          id="moreConfettiBtn"
+          class="ctrl-btn"
+          type="button"
+          aria-label="Throw more confetti"
+        >
+          🎉 More Confetti
+        </button>
+        <button
+          id="resetGiftBtn"
+          class="ctrl-btn ctrl-icon"
+          type="button"
+          aria-label="Wrap gift again"
+          title="Wrap gift again"
+        >
+          🎁
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
